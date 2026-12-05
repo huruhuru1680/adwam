@@ -1,0 +1,24 @@
+reviews:
+  code: true
+  ui: true
+  qa: false
+app:
+  type: android
+  resources: { cpus: 3, memory: 8G }
+  setup:
+    - sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq openjdk-21-jdk-headless >/dev/null
+    - pnpm install --frozen-lockfile
+  env:
+    APP_VARIANT: development
+    COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+    JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
+    EXPO_PUBLIC_SUPABASE_URL: ""
+    EXPO_PUBLIC_SUPABASE_KEY: ""
+android:
+  build: >-
+    cd apps/mobile && (yes | sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' >/dev/null) &&
+    pnpm exec expo prebuild --platform android --no-install &&
+    cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64
+    -Pandroid.enableMinifyInReleaseBuilds=false --max-workers=3 --console=plain
+  apk: apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+  package: com.msalman5230.adwam.dev
