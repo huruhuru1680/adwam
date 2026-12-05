@@ -49,7 +49,7 @@ export default function AboutScreen() {
 
 function AboutHeading() {
   const { palette } = useTheme();
-  const versions = [t('about.appVersion', { version: appVersion }), t('about.contentVersion', { version: catalog.version })];
+  const versions = [t('about.appVersion', { version: appVersion }), t('about.contentVersion', { version: catalog.version }), `Build ${appVersion} · content ${catalog.version} · ${new Date().toISOString()}`];
   return <View style={[styles.heading, { borderColor: palette.goldLine }]}>
     <View style={[styles.mark, { backgroundColor: brandTile }]}><LogoMark color={brandMark} size={44} /></View>
     <Prose accessibilityRole="header" style={[typography.detailTitle, styles.name]}>{t('app.name')}</Prose>
@@ -65,17 +65,17 @@ function ExternalLink({ label, onPress }: { label: string; onPress: () => void }
   const { palette } = useTheme();
   return <Pressable accessibilityRole="link" accessibilityLabel={label} onPress={onPress}
     style={({ pressed }) => [styles.link, { borderColor: palette.hair, opacity: pressed ? 0.7 : 1 }]}>
-    <Prose style={[typography.supporting, styles.linkTitle, { color: palette.green }]}>{label}</Prose>
+    <Prose style={[typography.supporting, styles.linkTitle, { color: palette.paper2 }]}>{label}</Prose>
     <Icon name="open_in_new" size={18} color={palette.ink3} />
   </Pressable>;
 }
 
 const styles = StyleSheet.create({
   heading: { alignItems: 'center', paddingTop: 12, paddingBottom: 22, borderBottomWidth: StyleSheet.hairlineWidth },
-  mark: { width: 72, height: 72, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  mark: { width: 172, height: 72, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   name: { marginTop: 14 },
   tagline: { textAlign: 'center', marginTop: 4, maxWidth: 280 },
-  versions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6, marginTop: 12 },
+  versions: { flexDirection: 'row', flexWrap: 'nowrap', justifyContent: 'center', gap: 6, marginTop: 12 },
   version: { borderRadius: 8, overflow: 'hidden', paddingVertical: 5, paddingHorizontal: 9 },
   paragraph: { marginTop: 12 },
   link: { minHeight: 48, borderTopWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', gap: 10 },
